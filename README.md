@@ -1,0 +1,50 @@
+# Cosmological Calculator MCP Server
+
+A local Python **Model Context Protocol (MCP)** server connecting Large Language Models (LLMs) to an observational cosmology engine (`astropy.cosmology`). It prevents numerical hallucinations by executing exact numerical integrations of the Friedmann equations.
+
+## Available Tools
+
+1. **`hitung_jarak_kosmologi(z)`**
+   Computes comoving distance ($d_C$), luminosity distance ($d_L$), and angular diameter distance ($d_A$) in Megaparsecs ($\text{Mpc}$) under a flat $\Lambda\text{CDM}$ cosmology (**Planck 2018**).
+2. **`hitung_waktu_kosmologi(z)`**
+   Computes the Hubble parameter $H(z)$ ($\text{km s}^{-1}\text{ Mpc}^{-1}$), age of the universe at redshift $z$, and lookback time in Gigayears ($\text{Gyr}$).
+3. **`bandingkan_hubble_tension(z)`**
+   Compares luminosity distance ($d_L$) and distance modulus ($\mu$) between the early-universe **Planck 2018** model ($H_0 = 67.66\text{ km s}^{-1}\text{ Mpc}^{-1}$) and the local **SH0ES** distance-ladder calibration ($H_0 = 73.04\text{ km s}^{-1}\text{ Mpc}^{-1}$).
+
+---
+
+## Cosmological Physics Background
+
+For a spatially flat $\Lambda\text{CDM}$ universe ($k = 0$), the expansion rate at redshift $z$ follows the Friedmann equation:
+
+$$H(z) = H_0 \, E(z) = H_0 \sqrt{\Omega_{r,0}(1+z)^4 + \Omega_{m,0}(1+z)^3 + \Omega_{\Lambda,0}}$$
+
+where:
+* $H_0$: Present-day Hubble constant ($\text{km s}^{-1}\text{ Mpc}^{-1}$)
+* $\Omega_{r,0}, \Omega_{m,0}, \Omega_{\Lambda,0}$: Present-day radiation, matter, and dark energy density parameters
+
+### 1. Cosmological Distance Measures
+* **Comoving Distance ($d_C$):** Spatial distance factoring out cosmic expansion:
+  $$d_C(z) = \frac{c}{H_0} \int_0^z \frac{dz'}{E(z')}$$
+* **Luminosity Distance ($d_L$):** Relates observed flux $F$ to intrinsic luminosity $L$ ($F = \frac{L}{4\pi d_L^2}$):
+  $$d_L(z) = (1 + z) \, d_C(z)$$
+* **Angular Diameter Distance ($d_A$):** Relates physical transverse size $D$ to observed angular size $\theta$ ($D = \theta \, d_A$):
+  $$d_A(z) = \frac{d_C(z)}{1 + z}$$
+* **Distance Modulus ($\mu$):** Difference between apparent magnitude ($m$) and absolute magnitude ($M$):
+  $$\mu = m - M = 5 \log_{10}\left(\frac{d_L}{10\text{ pc}}\right) = 5 \log_{10}(d_L[\text{Mpc}]) + 25$$
+
+### 2. Cosmic Age & Lookback Time
+* **Lookback Time ($t_L$):** Photon travel time from redshift $z$ to an observer at $z = 0$:
+  $$t_L(z) = \frac{1}{H_0} \int_0^z \frac{dz'}{(1+z')\,E(z')}$$
+* **Age of the Universe at Redshift $z$ ($t(z)$):**
+  $$t(z) = \frac{1}{H_0} \int_z^\infty \frac{dz'}{(1+z')\,E(z')}$$
+
+---
+
+## Project Structure
+
+```text
+Cosmological Calculator/
+├── cosmology_server.py   # MCP Server implementation (MCPServer v2)
+├── test_client.py        # Local stdio test client script
+├── requirements.txt
